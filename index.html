@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10090c">
+  <title>Join WINGS | DonutSMP</title>
+  <style>
+    :root { color-scheme: dark; --red:#b5162a; --red2:#ef3348; --panel:#1a1116; --muted:#bcaeb3; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:#fff; background:radial-gradient(ellipse at top,#42101d 0,#160b11 42%,#090709 100%); min-height:100vh; }
+    .wrap { width:min(900px,92%); margin:auto; padding:38px 0 60px; }
+    header { text-align:center; padding:35px 15px 28px; }
+    .mark { display:inline-grid; place-items:center; width:76px; height:76px; border:2px solid var(--red2); border-radius:22px; background:#240c13; font-size:38px; box-shadow:0 0 35px #b5162a55; }
+    h1 { margin:18px 0 8px; font-size:clamp(42px,9vw,72px); letter-spacing:5px; text-shadow:0 0 25px #e21d3b66; }
+    .tag { color:#ff5368; font-weight:bold; letter-spacing:3px; text-transform:uppercase; font-size:12px; }
+    .intro { max-width:620px; margin:15px auto 0; color:var(--muted); line-height:1.6; }
+    .chips { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:22px; }
+    .chip { border:1px solid #612130; background:#260f17; color:#ffdce1; border-radius:999px; padding:8px 13px; font-size:13px; }
+    .panel { max-width:650px; margin:25px auto 0; padding:clamp(20px,5vw,34px); background:linear-gradient(145deg,#21151b,#120d11); border:1px solid #54202c; border-radius:18px; box-shadow:0 18px 60px #0008; }
+    h2 { margin:0 0 7px; font-size:25px; }
+    .sub { color:var(--muted); margin:0 0 24px; line-height:1.5; }
+    label { display:block; font-size:13px; font-weight:bold; margin:17px 0 7px; color:#f5dce1; }
+    input,select,textarea { width:100%; border:1px solid #59303a; border-radius:9px; background:#0d090c; color:#fff; padding:13px 14px; font:inherit; outline:none; }
+    input:focus,select:focus,textarea:focus { border-color:#f0445c; box-shadow:0 0 0 3px #e52c4722; }
+    textarea { min-height:105px; resize:vertical; }
+    .hint { color:#a9969c; font-size:12px; margin-top:6px; }
+    button { width:100%; margin-top:23px; border:0; border-radius:10px; padding:15px; color:white; background:linear-gradient(90deg,#8d1023,#d51f39); font-size:16px; font-weight:bold; cursor:pointer; }
+    button:hover { filter:brightness(1.15); } button:disabled { opacity:.6; cursor:wait; }
+    #status { min-height:24px; margin:15px 0 0; text-align:center; font-size:14px; }
+    .success { color:#76e5a0; } .error { color:#ff8392; }
+    .trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    footer { text-align:center; margin-top:28px; color:#9b858d; font-size:12px; }
+    a { color:#ff7183; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark">🪽</div>
+      <h1>WINGS</h1>
+      <div class="tag">Fly together. Fight together.</div>
+      <p class="intro">Ready to join a DonutSMP clan? WINGS is recruiting worldwide. New player or experienced fighter — everyone is welcome.</p>
+      <div class="chips">
+        <span class="chip">⚔️ PvP</span><span class="chip">💎 Loot hunting</span>
+        <span class="chip">🏰 Bases</span><span class="chip">🌍 Worldwide</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>📝 Apply to WINGS</h2>
+      <p class="sub">Fill out the form below. Your application will be sent to the WINGS staff team on Discord.</p>
+      <form id="application">
+        <div class="trap" aria-hidden="true">
+          <label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label for="minecraft">Minecraft Java username *</label>
+        <input id="minecraft" name="minecraft" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="YourMinecraftName" required>
+        <label for="discord">Discord username *</label>
+        <input id="discord" name="discord" maxlength="80" placeholder="yourname" required>
+        <label for="experience">What's your DonutSMP experience? *</label>
+        <textarea id="experience" name="experience" maxlength="500" placeholder="New player, experienced, PvP, building..." required></textarea>
+        <label for="role">What would you like to do in WINGS? *</label>
+        <select id="role" name="role" required>
+          <option value="">Choose a role</option>
+          <option>Raiding / PvP</option><option>Building / Base design</option>
+          <option>Grinding / Resources</option><option>Trading / Economy</option>
+          <option>Support / Teamwork</option><option>A bit of everything</option>
+        </select>
+        <label for="reason">Why do you want to join WINGS? *</label>
+        <textarea id="reason" name="reason" maxlength="700" placeholder="Tell us a little about yourself and why you'd be a good fit..." required></textarea>
+        <button id="submit" type="submit">🪽 SEND APPLICATION</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <footer>WINGS • DonutSMP community<br>Already on Discord? <a href="https://discord.gg/GPbd4QWDW" target="_blank" rel="noopener">Join the server</a></footer>
+  </main>
+  <script>
+    const form = document.getElementById("application");
+    const button = document.getElementById("submit");
+    const statusBox = document.getElementById("status");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      statusBox.textContent = "";
+      statusBox.className = "";
+      button.disabled = true;
+      button.textContent = "SENDING...";
+      const data = Object.fromEntries(new FormData(form).entries());
+      try {
+        const response = await fetch("/api/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Something went wrong.");
+        form.reset();
+        statusBox.textContent = "🪽 Application sent! The WINGS staff team will review it.";
+        statusBox.className = "success";
+      } catch (error) {
+        statusBox.textContent = error.message || "Couldn't send your application. Try again.";
+        statusBox.className = "error";
+      } finally {
+        button.disabled = false;
+        button.textContent = "🪽 SEND APPLICATION";
+      }
+    });
+  </script>
+</body>
+</html>
